@@ -1,0 +1,397 @@
+================================================================================
+                    EMPLOYEE MANAGEMENT SYSTEM - PROJECT OVERVIEW
+================================================================================
+
+PROJECT DESCRIPTION:
+-------------------
+This is a full-stack Employee Management System built with ASP.NET Core backend
+and Angular frontend. The system allows users to perform CRUD (Create, Read, 
+Update, Delete) operations on employee records stored in SQL Server database.
+
+Key Features:
+- Create new employee records
+- View all employees or search for specific employees
+- Update employee information
+- Delete employee records
+- RESTful API with complete CRUD endpoints
+- Angular-based responsive frontend UI
+
+
+PROJECT STRUCTURE:
+------------------
+EMS/
+├── BackEnd/                          # ASP.NET Core Web API
+│   ├── EmployeeManagementSystem.slnx # Visual Studio Solution
+│   ├── EmployeeManagementSystem/
+│   │   ├── Controllers/
+│   │   │   └── EmployeeController.cs         # API endpoints
+│   │   ├── Data/
+│   │   │   └── EmployeeContext.cs            # Entity Framework DbContext
+│   │   ├── Model/
+│   │   │   └── Employee.cs                   # Employee entity model
+│   │   ├── Program.cs                        # Application startup config
+│   │   ├── appsettings.json                  # Connection strings & settings
+│   │   ├── EmployeeManagementSystem.csproj   # Project file with dependencies
+│   │   └── bin/, obj/                        # Build output directories
+│   └── Properties/
+│       └── launchSettings.json               # Launch configuration
+│
+├── FrondEnd/                         # Angular Application (note: typo in folder name)
+│   ├── package.json                  # NPM dependencies
+│   ├── angular.json                  # Angular configuration
+│   ├── tsconfig.json                 # TypeScript configuration
+│   ├── src/
+│   │   ├── main.ts                   # Application entry point
+│   │   ├── index.html                # Main HTML file
+│   │   ├── styles.scss               # Global styles
+│   │   └── app/
+│   │       ├── app.ts                # Root component
+│   │       ├── app.routes.ts         # Route definitions
+│   │       ├── app.config.ts         # Application configuration
+│   │       └── employee/             # Employee component
+│   │           ├── employee.ts       # Component logic
+│   │           ├── employee.html     # Component template
+│   │           ├── employee.scss     # Component styles
+│   │           └── employee.service.ts # HTTP service for API calls
+│   └── public/                       # Static assets
+│
+└── Database/
+    └── EmployeeTable.txt             # Database schema documentation
+
+
+TECHNOLOGY STACK:
+------------------
+Backend:
+- .NET 8.0
+- ASP.NET Core Web API
+- Entity Framework Core 8.0 (ORM)
+- SQL Server 2019+ (Database)
+- Swagger/Swagger UI for API documentation
+
+Frontend:
+- Angular 20.1.0
+- TypeScript
+- SCSS (Styling)
+- RxJS (Reactive programming)
+
+Database:
+- Microsoft SQL Server
+
+
+EMPLOYEE DATA MODEL:
+---------------------
+The Employee entity contains the following fields:
+- Id (int) - Primary key, auto-generated
+- FirstName (varchar(50)) - Employee's first name
+- MiddleName (varchar(50)) - Employee's middle name
+- LastName (varchar(50)) - Employee's last name
+- EmployeeCode (varchar(10)) - Unique employee code
+- Designation (varchar(30)) - Job title/position
+- Department (varchar(50)) - Department name
+- DateOfBirth (date) - Employee's date of birth
+- Gender (varchar) - Gender
+- Email (varchar) - Email address
+- Mobile (long) - Mobile phone number
+
+
+API ENDPOINTS:
+--------------
+Base URL: http://localhost:5000/api
+
+GET    /api/employee              - Get all employees
+GET    /api/employee/{id}         - Get employee by ID
+POST   /api/employee              - Create new employee
+PUT    /api/employee/{id}         - Update employee
+DELETE /api/employee/{id}         - Delete employee
+
+
+================================================================================
+                            SETUP INSTRUCTIONS
+================================================================================
+
+PART 1: SQL SERVER DATABASE SETUP
+----------------------------------
+
+Step 1: Verify SQL Server Installation
+-------
+- Ensure SQL Server 2019 or later is installed on your machine
+- SQL Server Express is free and sufficient for this project
+- Download from: https://www.microsoft.com/en-us/sql-server/sql-server-downloads
+
+Step 2: Create Database
+-----------
+Open SQL Server Management Studio (SSMS) and execute:
+
+---BEGIN SQL SCRIPT---
+-- Create database
+CREATE DATABASE EMS;
+
+-- Use the database
+USE EMS;
+
+-- Create Employee table
+CREATE TABLE Employee (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    FirstName VARCHAR(50) NULL,
+    MiddleName VARCHAR(50) NULL,
+    LastName VARCHAR(50) NULL,
+    EmployeeCode VARCHAR(10) NULL,
+    Designation VARCHAR(30) NULL,
+    Department VARCHAR(50) NULL,
+    DateOfBirth DATE NULL,
+    Gender VARCHAR(10) NULL,
+    Email VARCHAR(100) NULL,
+    Mobile BIGINT NULL
+);
+
+-- Optional: Insert sample data
+INSERT INTO Employee (FirstName, LastName, EmployeeCode, Designation, Department, Email, Mobile, Gender, DateOfBirth)
+VALUES 
+('John', 'Doe', 'EMP001', 'Manager', 'IT', 'john.doe@company.com', 9876543210, 'Male', '1990-05-15'),
+('Jane', 'Smith', 'EMP002', 'Developer', 'IT', 'jane.smith@company.com', 9876543211, 'Female', '1992-08-20'),
+('Robert', 'Johnson', 'EMP003', 'Analyst', 'Finance', 'robert.j@company.com', 9876543212, 'Male', '1988-12-10');
+
+SELECT * FROM Employee;
+---END SQL SCRIPT---
+
+Step 3: Configure Connection String
+----------
+The backend uses this connection string (in appsettings.json):
+"Server=ABCLT025\\MSSQLSERVER01;Database=EMS;User Id=sa;Password=Test@123#;TrustServerCertificate=True"
+
+NOTE: You need to update this connection string to match your SQL Server setup:
+- Replace "ABCLT025\MSSQLSERVER01" with your server name
+- If using default instance, use just your machine name or "localhost"
+- Update User Id and Password to match your SQL Server authentication
+- If using Windows Authentication, use: "Server=YOUR_SERVER;Database=EMS;Integrated Security=True;TrustServerCertificate=True"
+
+Location: BackEnd\EmployeeManagementSystem\appsettings.json
+
+
+PART 2: BACKEND SETUP (.NET 8.0)
+---------------------------------
+
+Prerequisites:
+- .NET 8.0 SDK installed (Download from: https://dotnet.microsoft.com/download)
+- Visual Studio 2022 or Visual Studio Code with C# extension
+
+Step 1: Navigate to Backend Directory
+-----------
+Open PowerShell/Command Prompt and run:
+cd d:\EMS\BackEnd\EmployeeManagementSystem
+
+Step 2: Restore NuGet Packages
+-----------
+dotnet restore
+
+Step 3: Build the Project
+-----------
+dotnet build
+
+Step 4: Run the Backend
+-----------
+dotnet run
+
+Expected Output:
+- Application will start on HTTPS: https://localhost:7000 (or similar)
+- HTTP: http://localhost:5000
+- Swagger UI will be available at: https://localhost:7000/swagger
+
+The server will display:
+"Now listening on: https://localhost:7000"
+"Now listening on: http://localhost:5000"
+
+IMPORTANT: Keep the backend running in the terminal. Do not close it.
+
+
+PART 3: FRONTEND SETUP (Angular)
+---------------------------------
+
+Prerequisites:
+- Node.js 18+ and npm installed (Download from: https://nodejs.org)
+- Angular CLI installed globally (optional but recommended)
+
+Step 1: Navigate to Frontend Directory
+-----------
+Open a NEW PowerShell/Command Prompt and run:
+cd d:\EMS\FrondEnd
+
+Step 2: Install npm Dependencies
+-----------
+npm install
+
+This will install all packages listed in package.json, including:
+- @angular/core
+- @angular/common
+- @angular/forms
+- rxjs
+- And other dependencies
+
+Note: First-time installation may take 5-10 minutes. Be patient.
+
+Step 3: Update API Base URL (if needed)
+-----------
+Open: src/app/employee/employee.service.ts
+Verify the API endpoint matches your backend URL. 
+By default, it should point to http://localhost:5000 or https://localhost:7000
+
+Step 4: Start the Development Server
+-----------
+npm start
+
+Or alternatively:
+ng serve
+
+Expected Output:
+- Angular development server will start on http://localhost:4200
+- You should see: "Application bundle generation complete"
+- Open browser to http://localhost:4200
+
+Step 5: Access the Application
+-----------
+Open your web browser and navigate to:
+http://localhost:4200
+
+The Employee Management UI should load and allow you to:
+- View all employees
+- Add new employees
+- Edit employee details
+- Delete employees
+
+
+PART 4: TROUBLESHOOTING
+-----------------------
+
+Backend Issues:
+
+Q: "Connection refused" error when backend starts
+A: Check your SQL Server connection string in appsettings.json
+   - Verify SQL Server is running
+   - Ensure database "EMS" exists
+   - Update server name, user ID, and password
+
+Q: "Swagger UI not loading"
+A: The backend is not running. Ensure you ran "dotnet run" and it's still running.
+
+Q: Port already in use (5000 or 7000)
+A: Change the port in Properties/launchSettings.json
+   Or run: dotnet run --urls "https://localhost:8000;http://localhost:8001"
+
+
+Frontend Issues:
+
+Q: "Cannot find module" errors after npm install
+A: Run: npm install again
+   Or clear cache: npm cache clean --force
+   Then: npm install
+
+Q: "Cannot connect to backend" or CORS errors
+A: Ensure backend is running on http://localhost:5000
+   Check that CORS is enabled in backend (it is by default)
+   Verify API URL in employee.service.ts matches your backend URL
+
+Q: Angular app shows blank page
+A: Open browser console (F12) and check for errors
+   Ensure Angular development server is running (npm start)
+   Try: npm start with --poll 2000 for slow systems
+
+Q: "Port 4200 already in use"
+A: Run: ng serve --port 4300 (or any available port)
+
+
+PART 5: TESTING THE COMPLETE APPLICATION
+-------------------------------------------
+
+Step 1: Start Backend
+-------
+cd d:\EMS\BackEnd\EmployeeManagementSystem
+dotnet run
+
+Step 2: Start Frontend (in another terminal)
+-------
+cd d:\EMS\FrondEnd
+npm start
+
+Step 3: Access the Application
+-------
+Open browser to http://localhost:4200
+
+Step 4: Test CRUD Operations
+-------
+- Click "Add Employee" to create a new employee
+- View the employee list
+- Edit an employee record
+- Delete an employee
+- Refresh the page to verify data persists in database
+
+Step 5: Verify Backend API (Optional)
+-----------
+Open browser to: http://localhost:5000/swagger
+or: https://localhost:7000/swagger
+This shows Swagger UI with all API endpoints
+
+
+PART 6: BUILDING FOR PRODUCTION
+---------------------------------
+
+Frontend Build:
+cd d:\EMS\FrondEnd
+npm run build
+
+Output will be in: dist/ folder
+Host this on a web server or static hosting service.
+
+Backend Build:
+cd d:\EMS\BackEnd\EmployeeManagementSystem
+dotnet publish -c Release
+
+Output will be in: bin/Release/net8.0/publish folder
+Deploy this to an IIS server or cloud hosting service.
+
+
+IMPORTANT NOTES:
+-----------------
+1. Always update the SQL Server connection string in appsettings.json before 
+   running the backend on a different machine.
+
+2. CORS is enabled for all origins (*) in Program.cs. In production, configure
+   CORS to only allow your frontend domain for security.
+
+3. Swagger is enabled only in Development mode. Check Program.cs line ~26
+
+4. Ensure both backend and frontend are running for the application to work.
+
+5. The backend must be running before the frontend tries to connect to it.
+
+6. Check browser console (F12) and backend terminal for error messages if 
+   something doesn't work.
+
+
+QUICK START CHECKLIST:
+-----------------------
+[ ] SQL Server installed and running
+[ ] Database "EMS" created with Employee table
+[ ] Connection string updated in appsettings.json
+[ ] .NET 8.0 SDK installed
+[ ] Backend started with "dotnet run"
+[ ] Backend accessible at http://localhost:5000 or https://localhost:7000
+[ ] Node.js and npm installed
+[ ] npm install completed in FrondEnd folder
+[ ] Frontend started with "npm start"
+[ ] Angular app running at http://localhost:4200
+[ ] Can view employees in the browser
+[ ] Can add/edit/delete employees
+[ ] All CRUD operations working
+
+
+CONTACTS & SUPPORT:
+--------------------
+For questions about:
+- Database: Refer to Database/EmployeeTable.txt
+- Backend API: Check Swagger UI at http://localhost:7000/swagger
+- Frontend Components: Review files in FrondEnd/src/app/
+
+
+================================================================================
+                              END OF GUIDE
+================================================================================

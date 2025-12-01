@@ -1,0 +1,26 @@
+USE [EMS]
+GO
+
+/****** Object:  Table [dbo].[Employee]    Script Date: 12/1/2025 5:55:10 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Employee](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[FirstName] [varchar](50) NULL,
+	[MiddleName] [varchar](50) NULL,
+	[LastName] [varchar](50) NULL,
+	[EmployeeCode] [varchar](10) NULL,
+	[Designation] [varchar](30) NULL,
+	[Department] [varchar](50) NULL,
+	[DateOfBirth] [date] NULL,
+	[Gender] [varchar](10) NULL,
+	[Email] [varchar](50) NULL,
+	[Mobile] [bigint] NULL
+) ON [PRIMARY]
+GO
+
+
